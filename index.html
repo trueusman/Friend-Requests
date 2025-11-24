@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect - Connect with Friends</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="notification" id="notification"></div>
+    
+    <div class="container">
+        <header id="app-header" class="hidden">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <span>SocialConnect</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="desktop-nav">
+                    <li><a href="#" class="nav-link" data-page="friends-page"><i class="fas fa-user-friends"></i> Friends</a></li>
+                    <li><a href="#" class="nav-link" data-page="find-friends-page"><i class="fas fa-user-plus"></i> Find Friends</a></li>
+                    <li><a href="#" class="nav-link" data-page="requests-page"><i class="fas fa-user-clock"></i> Requests</a></li>
+                    <li><a href="#" class="nav-link" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav hidden" id="mobile-nav">
+            <ul>
+                <li><a href="#" class="nav-link" data-page="friends-page"><i class="fas fa-user-friends"></i> Friends</a></li>
+                <li><a href="#" class="nav-link" data-page="find-friends-page"><i class="fas fa-user-plus"></i> Find</a></li>
+                <li><a href="#" class="nav-link" data-page="requests-page"><i class="fas fa-user-clock"></i> Requests</a></li>
+                <li><a href="#" class="nav-link" id="mobile-logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <div class="auth-container">
+                <h2><i class="fas fa-sign-in-alt"></i> Log in to SocialConnect</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email or Phone</label>
+                        <input type="text" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">Log In</button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="show-signup">Sign up for SocialConnect</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Signup Page -->
+        <div id="signup-page" class="page">
+            <div class="auth-container">
+                <h2><i class="fas fa-user-plus"></i> Sign Up for SocialConnect</h2>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-dob">Date of Birth</label>
+                        <input type="date" id="signup-dob" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">Sign Up</button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="show-login">Already have an account? Log in</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Friends Page -->
+        <div id="friends-page" class="page">
+            <h1 class="page-title"><i class="fas fa-user-friends"></i> Your Friends</h1>
+            <div class="search-container">
+                <input type="text" class="search-box" id="friend-search" placeholder="Search friends...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <div class="friends-container" id="friends-list">
+                <!-- Friends will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Find Friends Page -->
+        <div id="find-friends-page" class="page">
+            <h1 class="page-title"><i class="fas fa-user-plus"></i> Find Friends</h1>
+            <div class="search-container">
+                <input type="text" class="search-box" id="user-search" placeholder="Search for people...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <div class="users-container" id="suggested-users">
+                <!-- Suggested users will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Friend Requests Page -->
+        <div id="requests-page" class="page">
+            <h1 class="page-title"><i class="fas fa-user-clock"></i> Friend Requests</h1>
+            <div class="tabs">
+                <div class="tab active" data-tab="received">Received Requests</div>
+                <div class="tab" data-tab="sent">Sent Requests</div>
+            </div>
+            
+            <div class="tab-content active" id="received-requests">
+                <div class="requests-container" id="received-requests-list">
+                    <!-- Received requests will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="sent-requests">
+                <div class="requests-container" id="sent-requests-list">
+                    <!-- Sent requests will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js">
+       </script>
+</body>
+</html>
